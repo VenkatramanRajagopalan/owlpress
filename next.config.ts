@@ -6,6 +6,7 @@ const repoBasePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 const nextConfig: NextConfig = {
   /* config options here */
   output: 'export',
+  assetPrefix: process.env.NEXT_PUBLIC_IMAGE_BASE_URL || '',
   trailingSlash: true,
   images: {
     unoptimized: true, // Required for static export without an image server

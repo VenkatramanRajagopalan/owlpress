@@ -4,7 +4,7 @@ export default function Logo({displayName, displayVersion}: Readonly<{displayNam
     return (
         <div className="flex flex-row gap-2 items-center">
             <Image 
-                src="/owlpress/logo-small.png"
+                src="/logo-small.png"
                 alt="OwlPress Logo"
                 width={40}
                 height={40}
