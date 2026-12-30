@@ -5,16 +5,23 @@
   --foreground: #1F242D;
   --muted-foreground: #5C6470;
   --card: #FFFFFF;
+  --preview-card-bg: #f8eee3;
+  --preview-card-bg-img: #f5e4d0;
   --border-subtle: #c6c6cc;
   --header: #FFFFFF;
+  --app-link: #0cbcf2;
+  --app-error-bg: #ffc8c85f;
+  --app-error-text: #ff4747;
 
   --brand-primary: #C86D3B;
+  --brand-primary-trans: #c86c3b4d;
   --brand-primary-hover: #B25B2C;
   --brand-primary-bg: #e7c9bb;
   --brand-accent: #14B8A6;
   --brand-highlight: #EAB308;
 
-  --safe-banner-background: #e9f9f6;
+  --safe-banner-background: #c2f9f5c9;
+  --app-shadow: #12111157;
 }
 
 @theme inline {
@@ -23,13 +30,20 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-header: var(--header);
   --color-card: var(--card);
+  --color-preview-card: var(--preview-card-bg);
+  --color-preview-card-img: var(--preview-card-bg-img);
   --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-trans: var(--brand-primary-trans);
   --color-brand-primary-hover: var(--brand-primary-hover);
   --color-brand-accent: var(--brand-accent);
   --color-brand-highlight: var(--brand-highlight);
   --color-border-subtle: var(--border-subtle);
   --color-safe-banner-background: var(--safe-banner-background);
   --color-brand-primary-bg: var(--brand-primary-bg);
+  --color-link: var(--app-link);
+  --color-app-shadow: var(--app-shadow);
+  --color-app-error-bg: var(--app-error-bg);
+  --color-app-error-foreground: var(--app-error-text);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -39,7 +53,10 @@
     --muted-foreground: #9CA3AF;
     --card: #1F242D;
     --border-subtle: #525661;
+    --preview-card-bg: #14161c;
+    --preview-card-bg-img: #25272c;
     --header: #212121;
+    --app-shadow: #2d2d2d88;
   }
 }
 
@@ -48,11 +65,19 @@
   --foreground: #F3F4F6;
   --muted-foreground: #9CA3AF;
   --card: #1F242D;
-  --border-subtle: #2A2F3D;
+  --border-subtle: #525661;
+  --preview-card-bg: #14161c;
+  --preview-card-bg-img: #25272c;
+  --header: #212121;
+  --app-shadow: #2d2d2d88;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+::-webkit-scrollbar {
+  display: none;
 }

@@ -1,0 +1,59 @@
+'use client';
+
+import { ToolItem } from "@/app/shared/types/link";
+import { StagedFile } from "@/app/shared/types/selected-file";
+import DynamicPanel from "./dynamic-panel";
+import { AbstractInput } from "@/app/shared/types/processors";
+import { abstractProcessor, downloadFile } from "@/app/lib/abstract-processor";
+import { useState } from "react";
+
+export default function ToolsControlPanel({tool, selectedFilesToEdit}: Readonly<{tool: ToolItem, selectedFilesToEdit: StagedFile[]}>) {
+    
+    const [appliedConfig, setAppliedConfig] = useState<AbstractInput>();
+    const [isLoading, setIsLoading] = useState(false);
+
+    const onToolConfiChange = (changeEvent: AbstractInput) => {
+        console.log(changeEvent);
+        setAppliedConfig(changeEvent);
+    }
+
+    const onDownloadBtnClick = async () => {
+        setIsLoading(true);
+        const processedOutput = await applyConfig();
+        console.log(processedOutput);
+        downloadFile(processedOutput);
+        setIsLoading(false);
+    }
+
+    const applyConfig = () => {
+        setAppliedConfig({
+            files: selectedFilesToEdit,
+            ...appliedConfig
+        });
+        return abstractProcessor(tool, appliedConfig as AbstractInput);
+    }
+
+    return (
+        <div className="flex flex-col w-full">
+            <div className="p-4 flex flex-row gap-3 items-center pb-4 border-b border-border-subtle">
+                <span className="bg-brand-primary-trans p-1 rounded-md border border-brand-primary"><tool.icon className="h-7 w-7 text-brand-primary"></tool.icon></span>
+                <span className="flex flex-col">
+                    <h3 className="text-md font-semibold text-foreground">{tool.label}</h3>
+                    <span className="text-xs font-medium text-muted-foreground">{tool.descLong}</span>
+                </span>
+            </div>
+            <div className="flex-2 p-4">
+                <DynamicPanel selectedFiles={selectedFilesToEdit} tool={tool} onToolConfigChange={onToolConfiChange}></DynamicPanel>
+            </div>
+            <div id="panel-footer" className="flex justify-end p-4">
+                <button disabled={isLoading} onClick={onDownloadBtnClick} className="cursor-pointer flex px-3 py-2 align-middle rounded-lg bg-brand-primary text-white hover:scale-105 transition-all duration-300">
+                    {isLoading && <svg aria-label="loading" className="mr-2 animate-spin size-5" viewBox="0 0 24 24">
+                        <circle fill="none" className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>}
+                    {!isLoading ? <span>Apply & Download</span> : <span>Processing...</span>}
+                </button>
+            </div>
+        </div>
+    )
+}

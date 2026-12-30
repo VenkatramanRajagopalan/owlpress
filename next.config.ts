@@ -15,6 +15,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    return [
+      {
+        source: '/',
+        destination: '/upload',
+        permanent: false, // Use true (308) for permanent SEO redirects, false (307) for temporary
+      },
+    ];
+  },
 };
 
 export default nextConfig;
