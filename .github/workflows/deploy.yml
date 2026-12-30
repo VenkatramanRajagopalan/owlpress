@@ -30,6 +30,12 @@ jobs:
           node-version: '20'
           cache: 'npm'
 
+      - name: Verify working directory and lockfile
+        run: |
+          pwd
+          ls -la
+          find . -maxdepth 3 -name "pnpm-lock.yaml" -o -name "package.json"
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
