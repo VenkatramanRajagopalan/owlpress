@@ -1,6 +1,6 @@
 import Image, { ImageProps } from 'next/image';
 
-const BASE_URL = process.env.NEXT_PUBLIC_IMAGE_BASE_URL || '';
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 export default function AppImage({ src, ...props }: ImageProps) {
   const resolvedSrc =
