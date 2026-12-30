@@ -34,7 +34,7 @@ export default function HowItWorks({onBackDropClick}: {onBackDropClick: () => vo
                         <XMarkIcon className="text-foreground" width={20} height={20}></XMarkIcon>
                     </button>
                     <div className="flex flex-row gap-4 justify-center items-center">
-                        <Image src="/logo-small.svg" width={50} height={50} alt="Owlpress"></Image>
+                        <Image src="/owlpress/logo-small.svg" width={50} height={50} alt="Owlpress"></Image>
                         <h2 className="text-4xl text-brand-primary font-bold">How OwlPress works</h2>
                     </div>
                     <Tag text="Your files never leave your device"></Tag>
