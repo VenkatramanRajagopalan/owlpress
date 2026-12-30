@@ -18,6 +18,7 @@ import {
 import { CSS } from '@dnd-kit/utilities';
 import { StagedFile } from '@/app/shared/types/selected-file';
 import PdfPreview from '../uploaded-files/preview-pdf';
+import AppImage from '../app-image';
 
 function SortableImage({ photo }: Readonly<{ photo: StagedFile }>) {
   const { attributes, listeners, setNodeRef, transform, transition } = useSortable({ id: photo.id });
@@ -35,13 +36,13 @@ function SortableImage({ photo }: Readonly<{ photo: StagedFile }>) {
       {...listeners}
       className="relative aspect-square cursor-grab overflow-hidden rounded-lg border active:cursor-grabbing"
     >
-        <Image
+        <AppImage
             src={photo.previewUrl}
             alt={photo.file.name}
             fill
             sizes="(max-width: 50px) 50px, 50px"
             className="pointer-events-none object-cover"
-        />
+        ></AppImage>
     </div>
   );
 }

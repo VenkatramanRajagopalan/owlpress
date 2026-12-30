@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import AppImage from "./app-image";
 
 export default function DropZone({processingFile, onFileSelected}: Readonly<{processingFile: boolean, onFileSelected: (files: FileList) => void}>) {
     const [isDragging, setIsDragging] = useState(false);
@@ -23,7 +24,7 @@ export default function DropZone({processingFile, onFileSelected}: Readonly<{pro
             <div className="bg-card h-full border border-border-subtle rounded-2xl p-6 drop-shadow-md">
                 <div className="flex align-middle justify-center gap-2 h-full border-3 border-dashed border-brand-primary-bg bg-background rounded-xl p-4">
                     <div className="h-fit self-center justify-center gap-2 align-middle items-center flex flex-col md:flex-row">
-                        <Image src="/dropzone-vector.svg" alt="Dropzone Icon" width={130} height={130} className="mx-auto my-auto" />
+                        <AppImage src="/dropzone-vector.svg" alt="Dropzone Icon" width={130} height={130} className="mx-auto my-auto"></AppImage>
                         <div className="ml-4 flex flex-col items-start md:text-left">
                             <h2 className="text-xl pb-2 font-bold text-foreground md:text-3xl">Drag & drop Image or PDF files here to begin</h2>
                             <p className="pb-4 text-muted-foreground text-xs md:text-sm">Supports JPG, PNG, SVG, WEBP, PDFs (Up to 100MB)</p>

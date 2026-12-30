@@ -9,8 +9,6 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: {
     unoptimized: true, // Required for static export without an image server
-    loader: 'custom',
-    loaderFile: './app/shared/image-loader.ts',
   },
   experimental: {
     agentFeedback: true,

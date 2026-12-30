@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import PopupContainer from "./popup-container";
+import AppImage from "./app-image";
 
 interface PopupProps extends React.ComponentPropsWithoutRef<typeof Image> {
     width?: number;
@@ -29,9 +30,9 @@ export default function ImageWithPopup({width, height, src, allowPopup, alt, cla
 
     return (
         <>
-            <Image {...rest} onClick={onImageClick} src={src} alt={alt} width={width} height={height} className={`${className} cursor-pointer`} />
+            <AppImage {...rest} onClick={onImageClick} src={src} alt={alt} width={width} height={height} className={`${className} cursor-pointer`}></AppImage>
             {showPopup && <PopupContainer backdropClick={onbackdropClick}>
-                <Image src={src} alt={alt} width='250' height='200' className="w-230 h-130 object-contain" />
+                <AppImage src={src} alt={alt} width='250' height='200' className="w-230 h-130 object-contain"></AppImage>
             </PopupContainer>}
         </>
     )
