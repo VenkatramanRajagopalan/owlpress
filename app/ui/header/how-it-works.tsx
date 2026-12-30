@@ -1,7 +1,7 @@
 import Image from "next/image";
 import PopupContainer from "../popup-container";
-import Tag from "../tag";
 import { XMarkIcon } from "@heroicons/react/24/solid";
+import { LockClosedIcon } from "@heroicons/react/16/solid";
 
 const steps = [
     {
@@ -29,15 +29,17 @@ export default function HowItWorks({onBackDropClick}: {onBackDropClick: () => vo
     return (
         <div>
             <PopupContainer backdropClick={onBackDropClick}>
-                <div className="relative flex flex-col gap-1 items-center">
+                <div className="relative flex flex-col gap-2 items-center">
                     <button onClick={onBackDropClick} className="rounded-full border-border-subtle border absolute right-1 top-1 p-2 cursor-pointer hover:border-brand-primary">
                         <XMarkIcon className="text-foreground" width={20} height={20}></XMarkIcon>
                     </button>
                     <div className="flex flex-row gap-4 justify-center items-center">
-                        <Image src="/logo-small.svg" width={50} height={50} alt="Owlpress" className="hidden md:block w-10 md:w-20"></Image>
-                        <h2 className="text-2xl text-brand-primary font-bold md:text-3xl">How OwlPress works</h2>
+                        <Image src="/logo-small.svg" width={50} height={50} alt="Owlpress" className="hidden md:block w-10 md:w-15"></Image>
+                        <h2 className="text-2xl text-brand-primary font-bold md:text-4xl">How OwlPress works</h2>
                     </div>
-                    <Tag text="Your files never leave your device"></Tag>
+                    <span className="flex gap-1 items-center leading-none py-1 bg-brand-primary rounded-md text-sm text-white px-2">
+                        <LockClosedIcon width={12} height={12}></LockClosedIcon> Your files never leave your device
+                    </span>
                     <div className="flex flex-col md:flex-row gap-8 mt-6">
                         {
                             steps.map(step => {
