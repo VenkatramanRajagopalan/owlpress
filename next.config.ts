@@ -29,20 +29,6 @@ const nextConfig: NextConfig = {
         assetPrefix: `${repoBasePath}/`,
       }
     : {}),
-  async redirects() {
-    return [
-      {
-        source: `${repoBasePath}/`,
-        destination: '/upload',
-        permanent: false, // Use true (308) for permanent SEO redirects, false (307) for temporary
-      },
-      {
-        source: '/',
-        destination: '/upload',
-        permanent: false, // Use true (308) for permanent SEO redirects, false (307) for temporary
-      },
-    ];
-  },
 };
 
 export default nextConfig;
