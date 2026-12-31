@@ -3,7 +3,6 @@
 
 import { FileKind, FileSessionStorage, StagedFile } from "../shared/types/selected-file";
 
-
 function detectKind(file: File): FileKind {
   if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
     return 'pdf';

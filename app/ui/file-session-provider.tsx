@@ -3,6 +3,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { StagedFile } from "../shared/types/selected-file";
 import { MemoryFileStorage } from "../lib/file-utils";
+import * as pdfjsLib from 'pdfjs-dist';
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/tp-lib/pdf.worker.min.mjs`;
 
 interface FileSessionContextValue {
     selectedFiles: StagedFile[];

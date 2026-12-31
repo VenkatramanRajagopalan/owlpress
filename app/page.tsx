@@ -3,11 +3,11 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 
-export default function HomePage() {
+export default function ContainerPage() {
   const router = useRouter();
 
   useEffect(() => {
-    router.replace('/upload/');
+    router.replace('/home/');
   }, [router]);
 
   return null;

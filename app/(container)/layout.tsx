@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import AppHeader from "../ui/header/header";
-import { FileSessionProvider } from "./file-session-provider";
+import { FileSessionProvider } from "../ui/file-session-provider";
 
 export default function ContainerLayout({ children }: {readonly children: React.ReactNode}) {
 
