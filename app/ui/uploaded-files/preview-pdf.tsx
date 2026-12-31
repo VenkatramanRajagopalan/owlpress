@@ -4,7 +4,7 @@ import { StagedFile } from "@/app/shared/types/selected-file"
 import * as pdfjsLib from 'pdfjs-dist';
 import { useEffect, useRef, useState } from "react";
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = "/tp-lib/pdf.worker.min.mjs";
+pdfjsLib.GlobalWorkerOptions.workerSrc = `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/tp-lib/pdf.worker.min.mjs`;
 
 export default function PdfPreview({file, isThumbnail, height=100, width=100}: Readonly<{file: StagedFile, isThumbnail: boolean, height?: number, width?: number}>) {
 
