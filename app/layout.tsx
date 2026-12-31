@@ -4,6 +4,7 @@ import { dosis } from "./fonts";
 import { SITE_URL } from "./shared/_constants/routes";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(`${SITE_URL}/`),
   title: {
     template: '%s | Owlpress',
     default: 'Welcome to Owlpress',
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: `${SITE_URL}/home?v=${new Date().getTime()}`,
     title: 'OwlPress',
-    description: 'One stop shop for all image & PDF tools, right in your browser.',
+    description: 'Compress, convert, merge, and split images & PDFs directly in your browser. Zero uploads, zero servers.',
     images: [
       {
         url: `${SITE_URL}/opengraph-image.jpeg?v=${new Date().getTime()}`,
@@ -23,7 +24,27 @@ export const metadata: Metadata = {
       },
     ],
   },
-  description: 'One stop shop for all image & PDF tools',
+  keywords: [
+    'OwlPress',
+    'online image tools',
+    'online PDF tools',
+    'client-side PDF toolkit',
+    'no upload PDF tools',
+    'compress image online free',
+    'compress pdf online free',
+    'image to PDF converter',
+    'merge PDF in browser',
+    'split PDF online',
+    'PDF to image converter',
+  ],
+  alternates: {
+    canonical: `${SITE_URL}/`,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  description: 'Free, zero-upload browser tools to compress images/pdf, convert JPG/JPEG/PNG to PDF, merge PDFs, and convert PDF pages to images. Fast, private, client-side.',
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
