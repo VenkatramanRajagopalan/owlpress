@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     description: 'One stop shop for all image & PDF tools, right in your browser.',
     images: [
       {
-        url: `${SITE_URL}/opengraph-image.png?v=${new Date().getTime()}`,
+        url: `${SITE_URL}/opengraph-image.jpeg?v=${new Date().getTime()}`,
         width: 1200,
         height: 675,
         alt: 'OwlPress workbench preview',
