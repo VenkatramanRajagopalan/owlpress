@@ -36,13 +36,13 @@ function SortableImage({ photo }: Readonly<{ photo: StagedFile }>) {
       {...listeners}
       className="relative aspect-square cursor-grab overflow-hidden rounded-lg border active:cursor-grabbing"
     >
-        <AppImage
+        <Image
             src={photo.previewUrl}
             alt={photo.file.name}
             fill
             sizes="(max-width: 50px) 50px, 50px"
             className="pointer-events-none object-cover"
-        ></AppImage>
+        ></Image>
     </div>
   );
 }
