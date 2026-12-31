@@ -16,7 +16,7 @@ export default function HomePageComponent() {
             <AppImage src='/dropzone-vector.svg' alt="Owlpress" width={120} height={120}></AppImage>
             <h1 className="md:text-4xl text-lg text-foreground">One stop shop for all image & PDF tools, right in your browser.</h1>
             <p className="text-sm text-muted-foreground">Process every image and PDF locally &#45;&#45; no upload queues, no backend storage and no account walls.</p>
-            <button className="px-6 py-2 rounded-xl bg-brand-primary flex cursor-pointer hover:scale-110 transition-all" onClick={onStartUploadClick}>Start uploading</button>
+            <button className="px-6 py-2 rounded-xl text-white bg-brand-primary flex cursor-pointer hover:scale-110 transition-all" onClick={onStartUploadClick}>Start uploading</button>
         </div>
     )
 }
