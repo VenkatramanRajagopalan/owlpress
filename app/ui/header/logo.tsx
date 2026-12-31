@@ -5,7 +5,7 @@ import { BASE_URL } from "@/app/shared/_constants/routes";
 
 export default function Logo({displayName, displayVersion}: Readonly<{displayName?: boolean, displayVersion?: boolean}>) {
     return (
-        <Link href={`${BASE_URL}/home`} className="flex flex-row gap-2 items-center">
+        <Link href={`/home`} className="flex flex-row gap-2 items-center">
             <AppImage 
                 src="/logo-small.png"
                 alt="OwlPress Logo"
