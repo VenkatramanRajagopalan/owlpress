@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    url: `${SITE_URL}/?v=${new Date().getTime()}`,
+    url: `${SITE_URL}/home?v=${new Date().getTime()}`,
     title: 'OwlPress',
     description: 'One stop shop for all image & PDF tools, right in your browser.',
     images: [

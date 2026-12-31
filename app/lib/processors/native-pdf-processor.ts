@@ -1,4 +1,4 @@
-import { DEFAULT_SPLIT_PDF_FILENAME } from "@/app/shared/_constants/tools";
+import { DEFAULT_FILENAME, DEFAULT_SPLIT_PDF_FILENAME } from "@/app/shared/_constants/tools";
 import { PdfProcessor } from "@/app/shared/types/processor-adapter";
 import { CompressPdfInput, MergePdfInput, PdfToImagesInput, ProcessedResult, SplitPdfInput } from "@/app/shared/types/processors";
 import { PDFDocument } from 'pdf-lib';
@@ -26,7 +26,7 @@ export default class NativePdfProcessor implements PdfProcessor {
         const blob = new Blob([safeArrayBuffer], { type: 'application/pdf' });
         return {
             blob: blob,
-            fileMeta: {fileName: `${input.outputFileName}.pdf`, size: `${blob.size/(1024*1024)}mb`, sizeRaw: blob.size},
+            fileMeta: {fileName: `${input.outputFileName || DEFAULT_FILENAME}.pdf`, size: `${blob.size/(1024*1024)}mb`, sizeRaw: blob.size},
         }
     }
     async splitPdf(input: SplitPdfInput): Promise<ProcessedResult> {

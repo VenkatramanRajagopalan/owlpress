@@ -1,3 +1,4 @@
+import { DEFAULT_FILENAME } from "@/app/shared/_constants/tools";
 import { ImageProcessor } from "@/app/shared/types/processor-adapter";
 import { CompressImageInput, ConvertImageInput, ImagesToPdfInput, OutputImageFormat, ProcessedResult } from "@/app/shared/types/processors";
 
@@ -30,7 +31,7 @@ export class NativeImageProcessor implements ImageProcessor {
 
     buildOutputFileName(originalName: string, mime: OutputImageFormat): string {
         const baseName = originalName.replace(/\.[^/.]+$/, '');
-        return `${baseName}-compressed.${this.extensionForMime(mime)}`;
+        return `${baseName || DEFAULT_FILENAME}-compressed.${this.extensionForMime(mime)}`;
     }
 
     async generateBlob(imgObj: ImageBitmap | HTMLImageElement, targetMime: string, quality: number | undefined): Promise<Blob> {
@@ -114,7 +115,7 @@ export class NativeImageProcessor implements ImageProcessor {
         return {
             blob,
             fileMeta: {
-                fileName: `${input.files[0].name.split('.')[0]}.${input.targetFormat.split('/')[1]}`,
+                fileName: `${input.files[0].name.split('.')[0] || DEFAULT_FILENAME}.${input.targetFormat.split('/')[1]}`,
                 size: `${(blob.size) / (1024*1024)} mb`,
                 sizeRaw: blob.size
             }
@@ -186,7 +187,7 @@ export class NativeImageProcessor implements ImageProcessor {
         const blob = new Blob([safeArrayBuffer], { type: 'application/pdf' });
         return {
             blob: blob,
-            fileMeta: {fileName: `${input.outputFileName}.pdf`, size: `${blob.size/(1024*1024)}mb`, sizeRaw: blob.size},
+            fileMeta: {fileName: `${input.outputFileName || DEFAULT_FILENAME}.pdf`, size: `${blob.size/(1024*1024)}mb`, sizeRaw: blob.size},
         }
     }
 }
