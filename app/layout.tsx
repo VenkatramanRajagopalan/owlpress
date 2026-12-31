@@ -19,6 +19,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 675,
         alt: 'OwlPress workbench preview',
+        type: 'image/jpeg'
       },
     ],
   },
