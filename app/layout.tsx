@@ -10,12 +10,12 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    url: `${SITE_URL}/`,
+    url: `${SITE_URL}/?v=${new Date().getTime()}`,
     title: 'OwlPress',
     description: 'One stop shop for all image & PDF tools, right in your browser.',
     images: [
       {
-        url: `${SITE_URL}/opengraph-image.png`,
+        url: `${SITE_URL}/opengraph-image.png?v=${new Date().getTime()}`,
         width: 1200,
         height: 675,
         alt: 'OwlPress workbench preview',
