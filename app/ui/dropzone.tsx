@@ -28,7 +28,7 @@ export default function DropZone({processingFile, onFileSelected}: Readonly<{pro
                         <div className="ml-4 flex flex-col items-start md:text-left">
                             <h2 className="text-xl pb-2 font-bold text-foreground md:text-3xl">Drag & drop Image or PDF files here to begin</h2>
                             <p className="pb-4 text-muted-foreground text-xs md:text-sm">Supports JPG, PNG, SVG, WEBP, PDFs (Up to 100MB)</p>
-                            <input disabled={processingFile} id="fileInput" capture="environment" accept="image/png image/jpeg image/svg+xml image/webp application/pdf" multiple name="filesToEdit" type="file" className="hidden" />
+                            <input disabled={processingFile} id="fileInput" accept="image/png image/jpeg image/svg+xml image/webp application/pdf" multiple name="filesToEdit" type="file" className="hidden" />
                             <label htmlFor="fileInput" className="transition-colors bg-card px-4 py-1 text-sm font-medium rounded-lg border border-border-subtle hover:bg-brand-primary hover:text-white">Browse Files from Device</label>
                         </div>
                     </div>
