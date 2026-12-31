@@ -1,13 +1,28 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { dosis } from "./fonts";
+import { SITE_URL } from "./shared/_constants/routes";
 
 export const metadata: Metadata = {
   title: {
     template: '%s | Owlpress',
     default: 'Welcome to Owlpress',
   },
-  description: 'One stop shop for all image & pdf tools',
+  openGraph: {
+    type: 'website',
+    url: `${SITE_URL}/`,
+    title: 'OwlPress',
+    description: 'One stop shop for all image & PDF tools, right in your browser.',
+    images: [
+      {
+        url: `${SITE_URL}/opengraph-image.png`,
+        width: 1200,
+        height: 675,
+        alt: 'OwlPress workbench preview',
+      },
+    ],
+  },
+  description: 'One stop shop for all image & PDF tools',
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

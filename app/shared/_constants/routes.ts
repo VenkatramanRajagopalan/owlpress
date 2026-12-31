@@ -9,6 +9,8 @@ export const ROUTES = {
     mergePdfs: '/pdfs/merge-pdfs',
     splitPdf: '/pdfs/split-pdf',
 }
+const github_username = 'venkatramanrajagopalan';
+export const SITE_URL = `https://${github_username}.github.io/owlpress`;
 
 export const ROUTE_CHILDS = {
     [ROUTES.PDFS]: [ROUTES.compressPdf, ROUTES.pdfToImages, ROUTES.mergePdfs, ROUTES.splitPdf],
