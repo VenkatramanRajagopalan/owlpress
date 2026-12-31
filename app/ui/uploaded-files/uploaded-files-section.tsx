@@ -23,7 +23,7 @@ export default function UploadedSection({filesList, onFileSelectAction, onFileRe
                 <div id="uploadSectionHeader" className="mb-4 flex justify-between items-center">
                     <h2 className="text-lg font-semibold">Uploaded Files <button className="ml-1 bg-none border-0 text-xs text-link cursor-pointer" onClick={() => onToggleMasterSelect()}>{selectedFiles.length == filesList.length ? "Unselect all" : "Select all"}</button> </h2>
                     <div className="header-btns">
-                        <input onChange={(e) => onMoreFilesSelected(Array.from(e.target.files || []))} id="addMoreFile" type="file" capture="environment" accept="image/png image/jpeg image/svg+xml image/webp application/pdf" multiple className="hidden"></input>
+                        <input onChange={(e) => onMoreFilesSelected(Array.from(e.target.files || []))} id="addMoreFile" type="file" accept="image/png image/jpeg image/svg+xml image/webp application/pdf" multiple className="hidden"></input>
                         <label htmlFor="addMoreFile" className="flex bg-brand-primary-trans text-brand-primary rounded-md border border-dashed px-4 py-1">
                             <span className="flex align-middle items-center gap-2">
                                 <PlusCircleIcon className="h-4 w-4"></PlusCircleIcon>

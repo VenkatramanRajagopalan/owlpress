@@ -30,9 +30,9 @@ export default function ImageWithPopup({width, height, src, allowPopup, alt, cla
 
     return (
         <>
-            <AppImage {...rest} onClick={onImageClick} src={src} alt={alt} width={width} height={height} className={`${className} cursor-pointer`}></AppImage>
+            <Image {...rest} onClick={onImageClick} src={src} alt={alt} width={width} height={height} className={`${className} cursor-pointer`}></Image>
             {showPopup && <PopupContainer backdropClick={onbackdropClick}>
-                <AppImage src={src} alt={alt} width='250' height='200' className="w-230 h-130 object-contain"></AppImage>
+                <Image src={src} alt={alt} width='250' height='200' className="w-230 h-130 object-contain"></Image>
             </PopupContainer>}
         </>
     )
