@@ -2,7 +2,7 @@ import { ConvertImageInput, OutputImageFormat } from "@/app/shared/types/process
 import { useState } from "react";
 import { motion } from 'motion/react';
 import { StagedFile } from "@/app/shared/types/selected-file";
-import { DEFAULT_COMPRESSION_QUALITY_HIGH, DEFAULT_COMPRESSION_QUALITY_LOW } from "@/app/shared/_constants/tools";
+import { DEFAULT_COMPRESSION_QUALITY_HIGH, DEFAULT_COMPRESSION_QUALITY_LOW, DEFAULT_CONVERT_FORMAT } from "@/app/shared/_constants/tools";
 import clsx from "clsx";
 import Slider from "../slider";
 
@@ -14,7 +14,7 @@ const conversionTypes = [
 
 export default function ConvertImageConfig({selectedFiles, onChange}: Readonly<{selectedFiles: StagedFile[], onChange: (changes: ConvertImageInput) => void}>) {
 
-    const [selected, setSelected] = useState('image/jpeg');
+    const [selected, setSelected] = useState(DEFAULT_CONVERT_FORMAT);
     
     const [retainQuality, setRetainQuality] = useState(true);
     

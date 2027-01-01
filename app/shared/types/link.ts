@@ -13,6 +13,7 @@ export interface ToolItem {
     name: TOOLS_NAME;
     icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
     label: string;
+    category: 'image' | 'pdf';
     description?: string;
     descLong?: string;
 }

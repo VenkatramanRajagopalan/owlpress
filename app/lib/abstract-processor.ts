@@ -1,5 +1,5 @@
 import JSZip from "jszip";
-import { DEFAULT_FILENAME, TOOLS_NAME } from "../shared/_constants/tools";
+import { TOOLS_NAME } from "../shared/_constants/tools";
 import { ToolItem } from "../shared/types/link";
 import { AbstractInput, CompressImageInput, CompressPdfInput, ConvertImageInput, ImagesToPdfInput, MergePdfInput, PdfToImagesInput, ProcessedResult, SplitPdfInput } from "../shared/types/processors";
 import { imgProcessor, pdfProcessor } from "./processors";
@@ -7,6 +7,10 @@ import { imgProcessor, pdfProcessor } from "./processors";
 const DEFAULT_COMPRESSION_FILE_NAME = 'compressed-images.zip';
 
 export async function abstractProcessor(tool: ToolItem, input: AbstractInput) {
+    if (input.files == null || input.files == undefined) {
+        input.files = []
+    }
+    
     switch (tool.name) {
         case TOOLS_NAME.COMPRESS_IMAGE:
             return await imgProcessor.compress(input as CompressImageInput);

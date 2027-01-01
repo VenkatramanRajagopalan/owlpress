@@ -9,6 +9,7 @@ export enum TOOLS_NAME {
 }
 
 export const DEFAULT_COMPRESSION_QUALITY_HIGH = 1.0;
+export const DEFAULT_CONVERT_FORMAT = 'image/jpeg';
 export const DEFAULT_COMPRESSION_QUALITY_LOW = 0.75;
 export const DEFAULT_IMG_TO_PDF_FILENAME = 'owlpress-img-to-pdf'
 export const DEFAULT_FILENAME = 'owlpress-processed-file'

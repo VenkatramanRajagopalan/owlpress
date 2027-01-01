@@ -3,21 +3,22 @@
 import { ToolItem } from "@/app/shared/types/link";
 import { StagedFile } from "@/app/shared/types/selected-file";
 import DynamicPanel from "./dynamic-panel";
-import { AbstractInput } from "@/app/shared/types/processors";
+import { AbstractInput, ProcessedResult } from "@/app/shared/types/processors";
 import { abstractProcessor, downloadFile } from "@/app/lib/abstract-processor";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { getInitialToolConfig as getUpdatedToolConfig } from "@/app/lib/general-utils";
 import { TOOLS_NAME } from "@/app/shared/_constants/tools";
 
 const IN_PROGRESS_TOOLS = [TOOLS_NAME.COMPRESS_PDF, TOOLS_NAME.PDF_TO_IMAGES]
 
 export default function ToolsControlPanel({tool, selectedFilesToEdit}: Readonly<{tool: ToolItem, selectedFilesToEdit: StagedFile[]}>) {
     
-    const [appliedConfig, setAppliedConfig] = useState<AbstractInput>();
+    const appliedConfig = useRef<AbstractInput>(null);
     const [isLoading, setIsLoading] = useState(false);
 
     const onToolConfiChange = (changeEvent: AbstractInput) => {
         console.log(changeEvent);
-        setAppliedConfig(changeEvent);
+        appliedConfig.current = changeEvent;
     }
 
     const onDownloadBtnClick = async () => {
@@ -28,13 +29,12 @@ export default function ToolsControlPanel({tool, selectedFilesToEdit}: Readonly<
         setIsLoading(false);
     }
 
-    const applyConfig = () => {
-        setAppliedConfig({
-            files: selectedFilesToEdit,
-            ...appliedConfig
-        });
-        return abstractProcessor(tool, appliedConfig as AbstractInput);
+    const applyConfig = (): Promise<ProcessedResult> => {
+        appliedConfig.current = getUpdatedToolConfig(tool, selectedFilesToEdit, appliedConfig.current);
+        return abstractProcessor(tool, appliedConfig.current as AbstractInput);
     }
+
+    const applicableFilesForTool = selectedFilesToEdit.length > 0 ? selectedFilesToEdit.filter(file => file.kind == tool.category) : [];
 
     return (
         <div className="flex flex-col w-full">
@@ -46,7 +46,7 @@ export default function ToolsControlPanel({tool, selectedFilesToEdit}: Readonly<
                 </span>
             </div>
             <div className="flex-2 p-4">
-                <DynamicPanel selectedFiles={selectedFilesToEdit} tool={tool} onToolConfigChange={onToolConfiChange}></DynamicPanel>
+                <DynamicPanel selectedFiles={applicableFilesForTool} tool={tool} onToolConfigChange={onToolConfiChange}></DynamicPanel>
             </div>
             <div id="panel-footer" className="flex justify-end p-4">
                 <button disabled={isLoading || IN_PROGRESS_TOOLS.indexOf(tool.name) >= 0} onClick={onDownloadBtnClick} className="disabled:pointer-events-none disabled:opacity-50 cursor-pointer flex px-3 py-2 align-middle rounded-lg bg-brand-primary text-white hover:scale-105 transition-all duration-300">
