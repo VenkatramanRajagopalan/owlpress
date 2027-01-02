@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(`${SITE_URL}/`),
   title: {
     template: '%s | Owlpress',
-    default: 'Welcome to Owlpress',
+    default: 'Welcome to Owlpress | 100% safe PDF/Image toolkit',
   },
   openGraph: {
     type: 'website',
