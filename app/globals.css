@@ -10,8 +10,12 @@
   --border-subtle: #c6c6cc;
   --header: #FFFFFF;
   --app-link: #0cbcf2;
-  --app-error-bg: #ffc8c85f;
-  --app-error-text: #ff4747;
+  --app-error-bg: #fddddd;
+  --app-error-text: #ff3e3e;
+  --app-success-bg: #dafcda;
+  --app-success-text: #6dd07d;
+  --app-warning-bg: #f1e4bf;
+  --app-warning-text: #e7af14;
 
   --brand-primary: #C86D3B;
   --brand-primary-trans: #c86c3b4d;
@@ -44,6 +48,10 @@
   --color-app-shadow: var(--app-shadow);
   --color-app-error-bg: var(--app-error-bg);
   --color-app-error-foreground: var(--app-error-text);
+  --color-app-success-bg: var(--app-success-bg);
+  --color-app-success-foreground: var(--app-success-text);
+  --color-app-warning-bg: var(--app-warning-bg);
+  --color-app-warning-foreground: var(--app-warning-text);
 }
 
 @media (prefers-color-scheme: dark) {

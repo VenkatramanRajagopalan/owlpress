@@ -1,6 +1,5 @@
 'use client';
 
-import Image from "next/image";
 import { ChangeEvent, useState } from "react";
 import AppImage from "./app-image";
 
